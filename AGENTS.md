@@ -89,6 +89,8 @@ make gofmt
 make goimports
 ```
 
+Prefer `k8s.io/kops/pkg/collections` (for example `collections.NewSet`, `collections.KeySet`, and `collections.List`) for generic sets and collection operations instead of hand-rolling `map[T]struct{}` deduplication or using deprecated helpers like `sets.NewString`.
+
 ### Linting
 
 The project uses `golangci-lint` to lint the code. You can run the linter by running the following command:

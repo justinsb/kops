@@ -24,6 +24,8 @@ type TPMVerifierOptions struct {
 	ProjectID string `json:"projectID,omitempty"`
 
 	// Region is the region we require instances to be in.
+	//
+	// Deprecated: Use Regions instead.
 	Region string `json:"region,omitempty"`
 
 	// Regions lists all allowed regions for multi-region GCE clusters.
@@ -40,6 +42,8 @@ type TPMVerifierOptions struct {
 // IsZoneAllowed reports whether zone (either a zone name or full GCE zone URL)
 // belongs to an allowed region.
 func (o *TPMVerifierOptions) IsZoneAllowed(zone string) bool {
+	// Extract the last path component inline rather than importing cloudup/gce,
+	// since nodeup imports this package via gcetpmsigner.
 	if idx := strings.LastIndex(zone, "/"); idx != -1 {
 		zone = zone[idx+1:]
 	}
